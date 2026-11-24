@@ -326,6 +326,26 @@ have to act on is Product Owner, and adding Product Manager flavours is a clear 
 learned; the [setup guide's Stage 0](SETUP.md#stage-0--the-workstation) starts from a blank computer.
 
 
+**Chat or Code: is it the same Claude?**
+
+The same Claude models answer in both tabs of Claude Desktop. What differs is the desk they sit at. In **Chat**,
+Claude works inside the conversation: when it ends, what remains is the conversation, and nothing on your
+computer has changed. The website and the phone app are this same Chat. In **Code**, Claude works inside a
+folder on your computer, your Department: it reads the folder's `CLAUDE.md` before your first message, and what
+it does lands in files you own (the tracker, the handover, a history of every change, a second copy). The
+terminal's Claude Code is this same Code.
+
+"Code" does not mean only for programmers. Programmers had to solve, long ago, the problem every office has with
+a capable helper: how to hand work over, check what was done and undo a mistake. Their answer was a written
+instruction file, a task list, a log of every change, a second copy, and a rule that nothing is final until it
+is recorded. None of that is about software. The Code tab brings that discipline to quotes, client emails and
+production checklists as well as to programs.
+
+The Digital Team lives in Code, because all of it is files and commands. Use Chat for a quick question or a
+one-off idea; anything that is part of a Department's ongoing work belongs in its Code session. A decision
+reached in Chat is not in the tracker until you bring it there.
+
+
 **Can it do something I did not approve?**
 
 Inside its own Department, yes: that is the delegation, and it is what saves your time. Anything that cannot be
