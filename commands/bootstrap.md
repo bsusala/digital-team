@@ -4,7 +4,7 @@ description: Set up a project for the daily drill — create the missing tracker
 
 # Project Bootstrap
 
-Prepare this repository for `/resume`, `/handover` and `/housekeeping`. Run it once per
+Prepare this repository for `/takeover`, `/handover` and `/housekeeping`. Run it once per
 project. It is safe to run again: it creates only what is missing and never overwrites.
 
 <!-- Principles for this command:
@@ -69,7 +69,7 @@ a rule every future session follows. The block to propose:
 - Before filing, search the Open section for an existing entry. Before working an Open
   entry, check it is still open; when closing one, close whatever else the same fix resolved.
 - Present everything awaiting the user's decision as one numbered list, answerable by number.
-- Start a session with `/resume`; end it with `/handover` and commit the result.
+- Start a session with `/takeover`; end it with `/handover` and commit the result.
 - Run `/housekeeping` once a week, or when the tracker feels stale.
 ```
 
@@ -102,7 +102,7 @@ Summarise what was created and what was proposed but not written. Then tell the 
 habits, in this order:
 
 1. At the end of this session, run `/handover` and commit what it writes.
-2. At the start of the next one, run `/resume`.
+2. At the start of the next one, run `/takeover`.
 3. Once a week, run `/housekeeping`.
 
 Then say where this leads, in a few lines: this department is a first step. When it works well,

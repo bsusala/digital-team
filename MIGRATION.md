@@ -5,6 +5,8 @@ How to move to a newer release, what each step changes on your computer, and how
 - [What an upgrade changes](#what-an-upgrade-changes) — in plain words, before any command.
 - [Before any upgrade](#before-any-upgrade) — three steps that make every later one undoable.
 - [Updating the commands](#updating-the-commands) · [Updating a department's hooks](#updating-a-departments-hooks)
+- [From v3.3.2 to the next release](#from-v332-to-the-next-release-unreleased) — `/resume` becomes `/takeover`.
+- [From v3.3 to v3.3.2](#from-v33-to-v332) — one hook and its self-test.
 - [From v3.2 to v3.3](#from-v32-to-v33) — one new command.
 - [From v3.1 to v3.2](#from-v31-to-v32) — tools and templates only; the charter is unchanged.
 - [From v2 to v3](#from-v2-to-v3) — the charter itself.
@@ -21,7 +23,7 @@ a session on your yes. An upgrade touches only these five things:
 
 | What | Where it lives | What an upgrade does to it | How you get the old one back |
 |---|---|---|---|
-| The commands (`/bootstrap`, `/resume`, `/handover`, `/housekeeping`, `/capture`) | `~/.claude/commands/`, shared by every folder on the computer, and not in git | Replaces each file with the new release's | The copy you make before upgrading |
+| The commands (`/bootstrap`, `/takeover`, `/handover`, `/housekeeping`, `/capture`) | `~/.claude/commands/`, shared by every folder on the computer, and not in git | Replaces each file with the new release's | The copy you make before upgrading |
 | A department's hooks | `.claude/hooks/` in the department's folder | Replaces the files the release names, after you compare them | git |
 | A department's settings | `.claude/settings.json` | Adds the new release's entries beside yours; yours stay | git |
 | The team block and working agreement | the department's `CLAUDE.md` | Adds the lines the new template has; yours stay | git |
@@ -84,17 +86,17 @@ How to read the answer:
 - `Only in …/digital-team/commands` — a command new in this release.
 - `Only in …/.claude/commands` — one of your own. The upgrade leaves it alone.
 
-To see what changed in one command, here `/resume`:
+To see what changed in one command, here `/takeover`:
 
 ```bash
-diff ~/.claude/commands/resume.md ~/digital-team/commands/resume.md
+diff ~/.claude/commands/takeover.md ~/digital-team/commands/takeover.md
 ```
 
-**If one of your own commands has the same name as one of ours** (your own `/resume`, say), rename yours first,
-or the copy below replaces it. Here it becomes `/my-resume`:
+**If one of your own commands has the same name as one of ours** (your own `/takeover`, say), rename yours first,
+or the copy below replaces it. Here it becomes `/my-takeover`:
 
 ```bash
-mv ~/.claude/commands/resume.md ~/.claude/commands/my-resume.md
+mv ~/.claude/commands/takeover.md ~/.claude/commands/my-takeover.md
 ```
 
 Copy the new release's commands:
@@ -121,6 +123,21 @@ make them runnable, and run the self-tests the release names: check the pass and
 Then commit.
 
 ---
+
+## From v3.3.2 to the next release (unreleased)
+
+`RULES.md` is unchanged. **What this changes on your computer:** one command changes its name, `/resume` becomes
+`/takeover`. In the Claude desktop app, `/resume` (and `/continue`) open the app's own list of past sessions, so
+the command never ran there. Its content is unchanged.
+
+```bash
+mv -n ~/.claude/commands/resume.md ~/.claude/commands/takeover.md   # skip if you already have a takeover.md
+diff ~/.claude/commands/takeover.md ~/digital-team/commands/takeover.md
+cp -i ~/digital-team/commands/takeover.md ~/.claude/commands/
+```
+
+The diff shows only the new name in the description and the title, unless you edited your copy. Start the next
+session with `/takeover`.
 
 ## From v3.3 to v3.3.2
 

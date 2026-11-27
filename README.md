@@ -74,13 +74,13 @@ file wait for your yes. It asks you four things:
 
 | When | Type | What happens |
 |---|---|---|
-| You open a session | `/resume` | Claude reads where you left off and tells you: done, in progress, next. |
+| You open a session | `/takeover` | Claude reads where you left off and tells you: done, in progress, next. |
 | You are about to close it | `/handover` | Claude writes `docs/CONTINUATION.md`: what changed, what is open, what comes next. Commit it. |
 | Once a week | `/housekeeping` | Claude checks `docs/ISSUES.md` against the code: closes what shipped, files what was never tracked, flags what is stuck. |
 | After a task worth repeating | `/capture` | Claude turns what you just did into a procedure the department can run by name. |
 
 That is the whole drill, and it works for one department with one session. The first
-`/resume` in a new department finds nothing - run `/handover` once at the end of your first
+`/takeover` in a new department finds nothing - run `/handover` once at the end of your first
 session and it has something tomorrow.
 
 **What `/bootstrap` sets up, if you would rather do it by hand (all committed to git):**
@@ -90,7 +90,7 @@ session and it has something tomorrow.
 | `CLAUDE.md` | you | The department's standing instructions - what it is, how to build and test it, what never to do. Claude Code reads it at every session start. |
 | `docs/ISSUES.md` | Claude, as you work | The tracker: every bug, enhancement and chore, open or closed. Start from [`templates/ISSUES.md`](templates/ISSUES.md). `/housekeeping` needs it. |
 | `docs/CONTINUATION.md` | `/handover` | Where the last session stopped. Never edit it by hand; regenerate it. |
-| `CHANGELOG.md` | Claude, at each release | What changed, per version. Optional, but `/handover` and `/resume` read it when it exists. |
+| `CHANGELOG.md` | Claude, at each release | What changed, per version. Optional, but `/handover` and `/takeover` read it when it exists. |
 | `docs/ROADMAP.md` | you | Optional. The longer-term direction; it should cite issue ids rather than keep its own task list. |
 | `docs/.housekeeping` | `/housekeeping` | One line: when the last full reconciliation ran. |
 
@@ -113,7 +113,7 @@ coordinated team, each session owning one department of the business, on one wor
 
 | Path | What it is |
 |---|---|
-| `commands/` | Five slash commands: `/bootstrap` prepares a department; `/handover` and `/resume` give a session continuity across days; `/housekeeping` keeps its issue tracker honest across weeks; `/capture` turns a task done in the session into a procedure the department can run again. |
+| `commands/` | Five slash commands: `/bootstrap` prepares a department; `/handover` and `/takeover` give a session continuity across days; `/housekeeping` keeps its issue tracker honest across weeks; `/capture` turns a task done in the session into a procedure the department can run again. |
 | `SETUP.md` | How to set up a team, in stages: one session, a team, a guard underneath. |
 | `MIGRATION.md` | Moving to a newer release: what each one changes on your computer, how to update, refresh a mixed-up setup, or go back. |
 | `CHANGELOG.md` | What changed in each release, newest first. |
@@ -234,7 +234,7 @@ imperative does not.
 ## The commands
 
 The five files in `commands/` are Claude Code slash commands. Put them in
-`~/.claude/commands/` and they become `/bootstrap`, `/handover`, `/resume`,
+`~/.claude/commands/` and they become `/bootstrap`, `/handover`, `/takeover`,
 `/housekeeping` and `/capture` in every folder, or in one department's own `.claude/commands/` to scope them to
 that department.
 
@@ -247,7 +247,7 @@ They are a save/load pair:
 - **`/handover`** reads the department's state - manifest, changelog, git log, open issues,
   memory - and writes `docs/CONTINUATION.md`: what was done, what is in progress, what
   comes next, which decisions were made and why.
-- **`/resume`** reads that document back at the start of the next session and reports
+- **`/takeover`** reads that document back at the start of the next session and reports
   where things stand.
 
 They detect the kind of software project (Rust, Node, Python, PHP) for the version line and work in
@@ -276,7 +276,7 @@ your words, Claude names them and asks. Run `/capture` after a session where you
 procedure and it updates that one, shown as before → after; it also renames one on request.
 
 The habit matters more than the files. Ending a working session with `/handover` and
-starting the next with `/resume` is what turns a chat into a colleague - the session that
+starting the next with `/takeover` is what turns a chat into a colleague - the session that
 greets you tomorrow knows what you did today, what went wrong, and what is next. Most of
 what the rules later become possible to write down comes from having that record at all.
 

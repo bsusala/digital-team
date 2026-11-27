@@ -7,7 +7,7 @@ description: Reconcile the issue tracker (docs/ISSUES.md) against reality — st
 Reconcile `docs/ISSUES.md` with what is actually true.
 
 <!-- Pattern: the weekly read
-  /handover and /resume carry a session's context across days. This command keeps the
+  /handover and /takeover carry a session's context across days. This command keeps the
   tracker honest across weeks: work lands without its status flipping, fixes ship without
   an entry, re-ask dates pass unnoticed, and the file itself develops structural errors
   that no scoped read ever sees.

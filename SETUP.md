@@ -265,7 +265,7 @@ Make the folder where Claude Code looks for commands:
 mkdir -p ~/.claude/commands
 ```
 
-Copy the five commands into it - `/bootstrap`, `/resume`, `/handover`, `/housekeeping`, `/capture`. `-i` makes
+Copy the five commands into it - `/bootstrap`, `/takeover`, `/handover`, `/housekeeping`, `/capture`. `-i` makes
 `cp` ask before it replaces a file: if it asks, a command with that name is already there, so answer `n` and see
 [Updating the commands](MIGRATION.md#updating-the-commands):
 
@@ -303,7 +303,7 @@ proposes a working agreement for `CLAUDE.md`. It never overwrites. It asks you f
 
 ### 4. Keep the drill
 
-`/resume` when you open a session, `/handover` before you close it (commit the result), `/housekeeping` once a week.
+`/takeover` when you open a session, `/handover` before you close it (commit the result), `/housekeeping` once a week.
 
 ### 5. Pausing and coming back
 
@@ -388,7 +388,7 @@ only:
 
 ### 2.6 The daily rhythm
 
-- **Session start:** `/resume`. The hooks report anything due, whether the last run ended without a close, and
+- **Session start:** `/takeover`. The hooks report anything due, whether the last run ended without a close, and
   whether another session is already live in the same folder — in which case the new one stays read-only until
   you say which session works there.
 - **Long-lived sessions:** a department can run for days on one conversation. From the second compaction on,
@@ -511,7 +511,7 @@ sessions, remove it first, with its own instructions.
 4. **Delete the five commands:**
 
    ```bash
-   rm ~/.claude/commands/bootstrap.md ~/.claude/commands/resume.md ~/.claude/commands/handover.md ~/.claude/commands/housekeeping.md ~/.claude/commands/capture.md
+   rm ~/.claude/commands/bootstrap.md ~/.claude/commands/takeover.md ~/.claude/commands/handover.md ~/.claude/commands/housekeeping.md ~/.claude/commands/capture.md
    ```
 
 5. **Delete the download:**
@@ -651,7 +651,7 @@ you copy it. The steps below use a USB drive and the marketing department; do th
     claude --continue
     ```
 
-    Then run `/resume`. If it reports what you were doing, the move is complete. In a team (Stage 2), each lane
+    Then run `/takeover`. If it reports what you were doing, the move is complete. In a team (Stage 2), each lane
     you moved also needs your word again, in its own session, before the rules bind there (Stage 2.4, step 3).
 
 14. When the new computer works, delete the copy from the USB drive:
