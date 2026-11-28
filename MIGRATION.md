@@ -5,7 +5,7 @@ How to move to a newer release, what each step changes on your computer, and how
 - [What an upgrade changes](#what-an-upgrade-changes) — in plain words, before any command.
 - [Before any upgrade](#before-any-upgrade) — three steps that make every later one undoable.
 - [Updating the commands](#updating-the-commands) · [Updating a department's hooks](#updating-a-departments-hooks)
-- [From v3.3.2 to the next release](#from-v332-to-the-next-release-unreleased) — `/resume` becomes `/takeover`.
+- [From v3.3.2 to v3.4.0](#from-v332-to-v340) — `/resume` becomes `/takeover`.
 - [From v3.3 to v3.3.2](#from-v33-to-v332) — one hook and its self-test.
 - [From v3.2 to v3.3](#from-v32-to-v33) — one new command.
 - [From v3.1 to v3.2](#from-v31-to-v32) — tools and templates only; the charter is unchanged.
@@ -124,7 +124,7 @@ Then commit.
 
 ---
 
-## From v3.3.2 to the next release (unreleased)
+## From v3.3.2 to v3.4.0
 
 `RULES.md` is unchanged. **What this changes on your computer:** one command changes its name, `/resume` becomes
 `/takeover`. In the Claude desktop app, `/resume` (and `/continue`) open the app's own list of past sessions, so

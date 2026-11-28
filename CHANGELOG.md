@@ -5,12 +5,17 @@ What changed in each release, newest first. Upgrade steps between releases are i
 
 ## [Unreleased]
 
+## [3.4.0] — 2026-11-29
+
 `RULES.md` is unchanged. One command is renamed; see [`MIGRATION.md`](MIGRATION.md).
 
 ### Changed
 - `/resume` is now `/takeover`, the other half of `/handover`: one session hands over, the next takes over.
   In the Claude desktop app, `/resume` and `/continue` open the app's own list of past sessions, so the
   command never ran there. What the command does is unchanged.
+
+### Added
+- README, the questions: "Chat or Code: is it the same Claude?"
 
 ## [3.3.2] — 2026-11-14
 
@@ -154,7 +159,8 @@ The recipe around the charter.
 ### Added
 - The charter: R1–R13, the standing riders, R14 as a candidate, and `/handover` and `/resume`.
 
-[Unreleased]: https://github.com/bsusala/digital-team/compare/v3.3.2...HEAD
+[Unreleased]: https://github.com/bsusala/digital-team/compare/v3.4.0...HEAD
+[3.4.0]: https://github.com/bsusala/digital-team/compare/v3.3.2...v3.4.0
 [3.3.2]: https://github.com/bsusala/digital-team/compare/v3.3.1...v3.3.2
 [3.3.1]: https://github.com/bsusala/digital-team/compare/v3.3.0...v3.3.1
 [3.3.0]: https://github.com/bsusala/digital-team/compare/v3.2.3...v3.3.0
